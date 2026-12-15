@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerere de demisie - Top Strong SRL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f0f0f8;font-family:Arial,sans-serif;padding:1rem}
+.wrap{max-width:560px;margin:1.5rem auto;padding:0 0 2rem}
+.header{background:#534AB7;border-radius:12px 12px 0 0;padding:1.25rem 1.5rem}
+.header h1{color:#fff;font-size:20px;font-weight:500}
+.header p{color:#CECBF6;font-size:13px;margin-top:4px}
+.card{background:#fff;border:1px solid #e0e0e0;padding:1.25rem 1.5rem;margin-top:10px;border-radius:12px}
+label.lbl{display:block;font-size:13px;color:#666;margin-bottom:6px}
+label.lbl span{color:#E24B4A;margin-left:2px}
+label.lbl em{font-style:normal;font-size:12px;color:#888;margin-left:4px}
+input[type=text],input[type=date],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:8px;font-size:14px;color:#111;background:#fff;font-family:Arial,sans-serif}
+textarea{resize:vertical;min-height:64px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#534AB7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb-group{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.cb-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer}
+.cb-item:hover{background:#f5f5f5}
+.cb-item.sel{border-color:#AFA9EC;background:#EEEDFE}
+.cb-item input{width:16px;height:16px;accent-color:#534AB7;cursor:pointer;flex-shrink:0}
+.cb-item label{font-size:14px;color:#111;cursor:pointer}
+.cb-item small{display:block;font-size:12px;color:#777}
+.hint{background:#EEEDFE;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#534AB7}
+.result-box{background:#EEEDFE;border-radius:12px;padding:1.25rem 1.5rem;margin-top:10px;display:none;align-items:center;gap:1rem}
+.result-num{font-size:30px;font-weight:500;color:#3C3489;min-width:56px;text-align:center}
+.result-label{font-size:13px;color:#534AB7}
+.result-detail{font-size:12px;color:#7F77DD;margin-top:2px}
+.sub-card{display:none;margin-top:10px}
+.submit-btn{width:100%;margin-top:12px;padding:11px;background:#534AB7;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer}
+.submit-btn:hover{background:#3C3489}
+.submit-btn:disabled{background:#AFA9EC;cursor:not-allowed}
+.warn{color:#854F0B;font-size:12px;margin-top:6px;display:none}
+.err-box{background:#FCEBEB;border-radius:12px;padding:1rem 1.25rem;margin-top:10px;font-size:14px;color:#791F1F;display:none}
+.ok-box{background:#E8F5E9;border-radius:12px;padding:1rem 1.25rem;margin-bottom:10px;font-size:14px;color:#1B5E20}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.print-section{display:none;max-width:720px;margin:1.5rem auto}
+.print-actions{display:flex;gap:8px;margin-bottom:10px}
+.btn-print{flex:1;padding:10px;background:#534AB7;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
+.btn-print:hover{background:#3C3489}
+.btn-new{flex:1;padding:10px;background:#f0f0f0;color:#111;border:1px solid #ccc;border-radius:8px;font-size:14px;cursor:pointer}
+#doc{padding:32px 40px;font-family:Georgia,serif;color:#111;font-size:13px;line-height:1.6;background:#fff;border:1px solid #ccc;border-radius:12px}
+.nr-inreg{margin-bottom:20px;font-size:12px}
+.doc-catre{margin-bottom:18px;font-size:13px}
+.doc-title{text-align:center;font-size:17px;font-weight:bold;margin-bottom:4px;letter-spacing:1px}
+.doc-subtitle{text-align:center;font-size:12px;color:#555;margin-bottom:24px}
+.doc-body p{margin-bottom:10px;text-align:justify}
+.doc-body strong{text-decoration:underline}
+.doc-tip{margin:16px 0;padding:10px 16px;border:1px solid #111}
+.doc-tip table{width:100%;border-collapse:collapse}
+.doc-tip td{padding:4px 8px;font-size:12px;vertical-align:top}
+.doc-tip td:first-child{font-weight:bold;width:210px}
+.doc-signatures{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.sig-box{border-top:1px solid #111;padding-top:8px;font-size:12px;text-align:center}
+.sig-label{font-weight:bold;margin-bottom:20px}
+.doc-footer{margin-top:28px;font-size:11px;color:#777;text-align:center;border-top:1px solid #ddd;padding-top:8px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}#doc{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="form-section">
+  <div class="header">
+    <h1>Cerere de demisie</h1>
+    <p>SC TOP STRONG SRL</p>
+  </div>
+
+  <div class="card">
+    <label class="lbl" for="nume">Subsemnatul / Subsemnata<span>*</span></label>
+    <input type="text" id="nume" placeholder="Numele și prenumele complet" autocomplete="name">
+  </div>
+
+  <div class="card">
+    <label class="lbl" for="functie">Funcția / postul<span>*</span></label>
+    <input type="text" id="functie" placeholder="ex: Șofer, Curier, Manipulant, Agent vânzări...">
+  </div>
+
+  <div class="card">
+    <div class="row2">
+      <div>
+        <label class="lbl" for="telefon">Telefon <em>(opțional)</em></label>
+        <input type="tel" id="telefon" placeholder="07xx xxx xxx">
+      </div>
+      <div>
+        <label class="lbl" for="email">Email <em>(opțional)</em></label>
+        <input type="email" id="email" placeholder="exemplu@gmail.com">
+      </div>
+    </div>
+    <div class="hint">Dacă completezi emailul, primești confirmare la trimitere și când cererea este luată la cunoștință.</div>
+  </div>
+
+  <div class="card">
+    <div class="row2">
+      <div>
+        <label class="lbl" for="ddep">Data depunerii<span>*</span></label>
+        <input type="date" id="ddep">
+      </div>
+      <div>
+        <label class="lbl" for="preaviz">Preaviz (zile lucrătoare)<span>*</span></label>
+        <input type="number" id="preaviz" min="0" max="45" step="1" value="20">
+      </div>
+    </div>
+    <div class="hint">Preavizul este cel din contractul de muncă. Dacă nu știi, lasă valoarea implicită.</div>
+    <div id="warn-preaviz" class="warn"></div>
+  </div>
+
+  <div id="result-box" class="result-box">
+    <div class="result-num" id="rnum">—</div>
+    <div>
+      <div class="result-label" id="rlabel">ultima zi de preaviz</div>
+      <div class="result-detail" id="rdetail"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cb-item" id="it-ren"><input type="checkbox" id="renunta"><label for="renunta">Solicit renunțarea la preaviz (total sau parțial)<small>angajatorul decide dacă acceptă</small></label></div>
+    <div class="sub-card" id="ren-box">
+      <label class="lbl" for="dincet">Data încetării pe care o solicit<span>*</span></label>
+      <input type="date" id="dincet">
+      <div id="warn-incet" class="warn"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="lbl" for="motiv">Motivul demisiei <em>(opțional)</em></label>
+    <textarea id="motiv" placeholder="Nu este obligatoriu"></textarea>
+  </div>
+
+  <div class="card">
+    <label class="lbl" for="semn">Semnătura (numele complet)<span>*</span></label>
+    <input type="text" id="semn" placeholder="Confirmați cu numele dvs.">
+  </div>
+
+  <div class="err-box" id="err-box"></div>
+  <button class="submit-btn" id="btn-submit" onclick="submitForm()">Trimite cererea</button>
+</div>
+
+<div class="print-section" id="print-section">
+  <div class="ok-box">✅ Cererea a fost trimisă către TOP STRONG. Poți să o printezi sau să o salvezi ca PDF.</div>
+  <div class="print-actions">
+    <button class="btn-print" onclick="printDoc()">🖨️ Printează / Salvează PDF</button>
+    <button class="btn-new" onclick="resetForm()">↩ Cerere nouă</button>
+  </div>
+  <div id="doc"></div>
+</div>
+
+<script>
+/* === CONFIGURARE ===
+   SCRIPT_URL = adresa Web App din Apps Script (Implementare > Implementare nouă > Aplicație web).
+   SARBATORI = zile libere legale (nu se numără ca zile lucrătoare la preaviz). Țineți lista identică cu cea din Code.gs. */
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzd3MDyxpZtbN_MpJcDVB73NsMvX2GuG2zATu4cNp96G2wgT8mO1uaUYJN_iov4E-Ep/exec";
+var SARBATORI = [
+  "2026-12-25","2026-12-26",
+  "2027-01-01","2027-01-02","2027-01-06","2027-01-07","2027-01-24",
+  "2027-04-30","2027-05-01","2027-05-02","2027-05-03",
+  "2027-06-01","2027-06-20","2027-06-21","2027-08-15",
+  "2027-11-30","2027-12-01","2027-12-25","2027-12-26"
+];
+
+var LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return (n<10?'0':'')+n;}
+function toISO(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseISO(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtDate(s){if(!s)return '—';var p=s.split('-');return parseInt(p[2],10)+' '+LUNI[parseInt(p[1],10)-1]+' '+p[0];}
+function isWorkday(d){var w=d.getDay();return w!==0&&w!==6&&SARBATORI.indexOf(toISO(d))===-1;}
+
+/* Preavizul curge din ziua următoare depunerii; ultima zi = a N-a zi lucrătoare. */
+function ultimaZiPreaviz(depISO,n){
+  var d=parseISO(depISO);
+  if(n<=0)return depISO;
+  var c=0;
+  while(c<n){d.setDate(d.getDate()+1);if(isWorkday(d))c++;}
+  return toISO(d);
+}
+function maxPreaviz(){return 45;}
+
+function calc(){
+  var dep=$('ddep').value, n=parseInt($('preaviz').value,10), max=maxPreaviz();
+  var w=$('warn-preaviz'), rb=$('result-box');
+  $('preaviz').max=max;
+  w.style.display='none';
+  if(isNaN(n)||n<0){rb.style.display='none';return null;}
+  if(n>max){w.textContent='Preavizul legal este de maximum '+max+' zile lucrătoare.';w.style.display='block';rb.style.display='none';return null;}
+  if(!dep){rb.style.display='none';return null;}
+  var u=ultimaZiPreaviz(dep,n), p=u.split('-');
+  $('rnum').textContent=parseInt(p[2],10)+'.'+p[1];
+  $('rlabel').textContent='ultima zi de preaviz: '+fmtDate(u);
+  $('rdetail').textContent=n+' zile lucrătoare de la '+fmtDate(dep)+' (fără weekenduri și sărbători legale)';
+  rb.style.display='flex';
+  checkIncet();
+  return u;
+}
+function checkIncet(){
+  var w=$('warn-incet');w.style.display='none';
+  if(!$('renunta').checked)return true;
+  var di=$('dincet').value, dep=$('ddep').value;
+  if(di&&dep&&di<dep){w.textContent='Data încetării nu poate fi înainte de data depunerii.';w.style.display='block';return false;}
+  return true;
+}
+
+function generateDoc(d){
+  var today=fmtDate(toISO(new Date()));
+  var preavizTxt = d.preaviz>0
+    ? '<p>Voi respecta termenul de preaviz de <strong>'+d.preaviz+' zile lucrătoare</strong>, care curge de la data depunerii prezentei cereri ('+fmtDate(d.dataDepunere)+'), ultima zi de preaviz fiind <strong>'+fmtDate(d.ultimaZi)+'</strong>.</p>'
+    : '<p>Conform contractului individual de muncă, nu am termen de preaviz.</p>';
+  var renTxt = d.renunta
+    ? '<p>Vă rog să fiți de acord cu renunțarea la termenul de preaviz, astfel încât contractul individual de muncă să înceteze la data de <strong>'+fmtDate(d.dataIncetare)+'</strong>.</p>'
+    : '';
+  var motivTxt = d.motiv ? '<p>Motivul demisiei: '+esc(d.motiv)+'</p>' : '';
+  $('doc').innerHTML=
+    '<div class="nr-inreg">Nr. înreg.: _______ / ____________</div>'+
+    '<div class="doc-catre">Către: <b>SC TOP STRONG SRL</b><br>În atenția: Administrator</div>'+
+    '<div class="doc-title">CERERE DE DEMISIE</div>'+
+    '<div class="doc-subtitle">SC TOP STRONG SRL</div>'+
+    '<div class="doc-body">'+
+    '<p>Subsemnatul/a <strong>'+esc(d.nume)+'</strong>, angajat/ă al SC TOP STRONG SRL în funcția de <strong>'+esc(d.functie)+'</strong>, vă notific prin prezenta, în temeiul art. 81 din Legea nr. 53/2003 – Codul muncii, republicată, decizia mea de a înceta contractul individual de muncă prin demisie.</p>'+
+    preavizTxt+renTxt+motivTxt+
+    '<p>Vă mulțumesc pentru colaborare.</p></div>'+
+    '<div class="doc-tip"><table>'+
+    '<tr><td>Funcția:</td><td>'+esc(d.functie)+'</td></tr>'+
+    '<tr><td>Data depunerii:</td><td>'+fmtDate(d.dataDepunere)+'</td></tr>'+
+    '<tr><td>Preaviz:</td><td>'+d.preaviz+' zile lucrătoare</td></tr>'+
+    '<tr><td>Ultima zi de preaviz:</td><td>'+fmtDate(d.ultimaZi)+'</td></tr>'+
+    '<tr><td>Renunțare la preaviz solicitată:</td><td>'+(d.renunta?'Da – încetare la '+fmtDate(d.dataIncetare):'Nu')+'</td></tr>'+
+    (d.telefon?'<tr><td>Telefon:</td><td>'+esc(d.telefon)+'</td></tr>':'')+
+    '</table></div>'+
+    '<div class="doc-signatures">'+
+    '<div class="sig-box"><div class="sig-label">Salariat</div>'+esc(d.nume)+'<br><br>Semnătura: ___________</div>'+
+    '<div class="sig-box"><div class="sig-label">Angajator – Luat la cunoștință</div>Administrator<br><br>Semnătura și ștampila: ___________</div>'+
+    '</div>'+
+    '<div class="doc-footer">SC TOP STRONG SRL — Cerere generată la '+today+'</div>';
+}
+
+function printDoc(){
+  var css=Array.from(document.querySelectorAll('style')).map(function(s){return s.innerHTML;}).join('');
+  var win=window.open('','_blank');
+  win.document.write('<html><head><meta charset="UTF-8"><title>Cerere de demisie</title><style>'+css+
+    'body{background:#fff;padding:0}#doc{border:none;border-radius:0;padding:15mm 18mm;font-size:12pt}@page{size:A4;margin:10mm}</style></head><body><div id="doc">'+$('doc').innerHTML+'</div></body></html>');
+  win.document.close();
+  setTimeout(function(){win.print();},400);
+}
+
+function showErr(t){var e=$('err-box');e.textContent=t;e.style.display='block';}
+
+function resetForm(){
+  $('form-section').style.display='block';
+  $('print-section').style.display='none';
+  $('btn-submit').disabled=false;
+  $('btn-submit').textContent='Trimite cererea';
+  $('err-box').style.display='none';
+  ['nume','functie','telefon','email','motiv','semn','dincet'].forEach(function(id){$(id).value='';});
+  $('renunta').checked=false;$('ren-box').style.display='none';
+  $('ddep').value=toISO(new Date());$('preaviz').value=20;
+  updateSel();calc();window.scrollTo(0,0);
+}
+
+function submitForm(){
+  $('err-box').style.display='none';
+  var d={
+    nume:$('nume').value.trim(), functie:$('functie').value.trim(),
+    telefon:$('telefon').value.trim(), email:$('email').value.trim(),
+    dataDepunere:$('ddep').value,
+    preaviz:parseInt($('preaviz').value,10), renunta:$('renunta').checked,
+    dataIncetare:$('dincet').value, motiv:$('motiv').value.trim(), semnatura:$('semn').value.trim()
+  };
+  if(!d.nume||!d.functie||!d.dataDepunere||!d.semnatura){showErr('Completați toate câmpurile obligatorii (*).');return;}
+  if(isNaN(d.preaviz)||d.preaviz<0||d.preaviz>maxPreaviz()){showErr('Preavizul trebuie să fie între 0 și '+maxPreaviz()+' zile lucrătoare.');return;}
+  if(d.renunta&&!d.dataIncetare){showErr('Completați data încetării pe care o solicitați.');return;}
+  if(!checkIncet()){showErr('Data încetării nu poate fi înainte de data depunerii.');return;}
+  if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){showErr('Adresa de email nu pare corectă.');return;}
+  d.ultimaZi=ultimaZiPreaviz(d.dataDepunere,d.preaviz);
+  if(!d.renunta)d.dataIncetare='';
+
+  var btn=$('btn-submit');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Se trimite...';
+  var params=new URLSearchParams();
+  ['nume','functie','telefon','email','dataDepunere','preaviz','dataIncetare','motiv','semnatura'].forEach(function(k){params.append(k,d[k]);});
+  params.append('renunta',d.renunta?'Da':'Nu');
+
+  var done=false;
+  function finish(){
+    if(done)return;done=true;
+    generateDoc(d);
+    $('form-section').style.display='none';
+    $('print-section').style.display='block';
+    window.scrollTo(0,0);
+  }
+  fetch(SCRIPT_URL+'?'+params.toString(),{method:'GET',mode:'no-cors'})
+    .then(finish)
+    .catch(function(){
+      done=true;btn.disabled=false;btn.textContent='Trimite cererea';
+      showErr('Cererea nu a putut fi trimisă. Verificați conexiunea la internet și încercați din nou.');
+    });
+}
+
+function updateSel(){
+  $('it-ren').classList.toggle('sel',$('renunta').checked);
+  $('ren-box').style.display=$('renunta').checked?'block':'none';
+}
+
+$('ddep').value=toISO(new Date());
+$('renunta').addEventListener('change',function(){updateSel();checkIncet();});
+$('ddep').addEventListener('change',calc);
+$('preaviz').addEventListener('input',calc);
+$('dincet').addEventListener('change',checkIncet);
+calc();
+</script>
+</body>
+</html>
