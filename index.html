@@ -211,9 +211,8 @@ function generateDoc(d){
   var preavizTxt = d.preaviz>0
     ? '<p>Voi respecta termenul de preaviz de <strong>'+d.preaviz+' zile lucrătoare</strong>, care curge de la data depunerii prezentei cereri ('+fmtDate(d.dataDepunere)+'), ultima zi de preaviz fiind <strong>'+fmtDate(d.ultimaZi)+'</strong>.</p>'
     : '<p>Conform contractului individual de muncă, nu am termen de preaviz.</p>';
-  var renTxt = d.renunta
-    ? '<p>Vă rog să fiți de acord cu renunțarea la termenul de preaviz, astfel încât contractul individual de muncă să înceteze la data de <strong>'+fmtDate(d.dataIncetare)+'</strong>.</p>'
-    : '';
+  var renTxt = '<p>Vă rog să fiți de acord cu renunțarea la termenul de preaviz, astfel încât contractul individual de muncă să înceteze la data de <strong>'+fmtDate(d.dataIncetare)+'</strong>.</p>';
+  if(d.renunta){preavizTxt=renTxt;}
   var motivTxt = d.motiv ? '<p>Motivul demisiei: '+esc(d.motiv)+'</p>' : '';
   $('doc').innerHTML=
     '<div class="nr-inreg">Nr. înreg.: _______ / ____________</div>'+
@@ -222,14 +221,14 @@ function generateDoc(d){
     '<div class="doc-subtitle">SC TOP STRONG SRL</div>'+
     '<div class="doc-body">'+
     '<p>Subsemnatul/a <strong>'+esc(d.nume)+'</strong>, angajat/ă al SC TOP STRONG SRL în funcția de <strong>'+esc(d.functie)+'</strong>, vă notific prin prezenta, în temeiul art. 81 din Legea nr. 53/2003 – Codul muncii, republicată, decizia mea de a înceta contractul individual de muncă prin demisie.</p>'+
-    preavizTxt+renTxt+motivTxt+
+    preavizTxt+motivTxt+
     '<p>Vă mulțumesc pentru colaborare.</p></div>'+
     '<div class="doc-tip"><table>'+
     '<tr><td>Funcția:</td><td>'+esc(d.functie)+'</td></tr>'+
     '<tr><td>Data depunerii:</td><td>'+fmtDate(d.dataDepunere)+'</td></tr>'+
-    '<tr><td>Preaviz:</td><td>'+d.preaviz+' zile lucrătoare</td></tr>'+
-    '<tr><td>Ultima zi de preaviz:</td><td>'+fmtDate(d.ultimaZi)+'</td></tr>'+
-    '<tr><td>Renunțare la preaviz solicitată:</td><td>'+(d.renunta?'Da – încetare la '+fmtDate(d.dataIncetare):'Nu')+'</td></tr>'+
+    (d.renunta
+      ? '<tr><td>Renunțare la preaviz:</td><td>Da, solicitată</td></tr><tr><td>Data încetării solicitată:</td><td>'+fmtDate(d.dataIncetare)+'</td></tr>'
+      : '<tr><td>Preaviz:</td><td>'+d.preaviz+' zile lucrătoare</td></tr><tr><td>Ultima zi de preaviz:</td><td>'+fmtDate(d.ultimaZi)+'</td></tr>')+
     (d.telefon?'<tr><td>Telefon:</td><td>'+esc(d.telefon)+'</td></tr>':'')+
     '</table></div>'+
     '<div class="doc-signatures">'+
