@@ -102,7 +102,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#534AB7}
       </div>
       <div>
         <label class="lbl" for="preaviz">Preaviz (zile lucrătoare)<span>*</span></label>
-        <input type="number" id="preaviz" min="0" max="45" step="1" value="20">
+        <input type="number" id="preaviz" min="1" max="45" step="1" value="20">
       </div>
     </div>
     <div class="hint">Preavizul este cel din contractul de muncă. Dacă nu știi, lasă valoarea implicită.</div>
@@ -208,9 +208,7 @@ function checkIncet(){
 
 function generateDoc(d){
   var today=fmtDate(toISO(new Date()));
-  var preavizTxt = d.preaviz>0
-    ? '<p>Voi respecta termenul de preaviz de <strong>'+d.preaviz+' zile lucrătoare</strong>, care curge de la data depunerii prezentei cereri ('+fmtDate(d.dataDepunere)+'), ultima zi de preaviz fiind <strong>'+fmtDate(d.ultimaZi)+'</strong>.</p>'
-    : '<p>Conform contractului individual de muncă, nu am termen de preaviz.</p>';
+  var preavizTxt = '<p>Voi respecta termenul de preaviz de <strong>'+d.preaviz+' zile lucrătoare</strong>, care curge de la data depunerii prezentei cereri ('+fmtDate(d.dataDepunere)+'), ultima zi de preaviz fiind <strong>'+fmtDate(d.ultimaZi)+'</strong>.</p>';
   var renTxt = '<p>Vă rog să fiți de acord cu renunțarea la termenul de preaviz, astfel încât contractul individual de muncă să înceteze la data de <strong>'+fmtDate(d.dataIncetare)+'</strong>.</p>';
   if(d.renunta){preavizTxt=renTxt;}
   var motivTxt = d.motiv ? '<p>Motivul demisiei: '+esc(d.motiv)+'</p>' : '';
@@ -224,11 +222,8 @@ function generateDoc(d){
     preavizTxt+motivTxt+
     '<p>Vă mulțumesc pentru colaborare.</p></div>'+
     '<div class="doc-tip"><table>'+
-    '<tr><td>Funcția:</td><td>'+esc(d.functie)+'</td></tr>'+
     '<tr><td>Data depunerii:</td><td>'+fmtDate(d.dataDepunere)+'</td></tr>'+
-    (d.renunta
-      ? '<tr><td>Renunțare la preaviz:</td><td>Da, solicitată</td></tr><tr><td>Data încetării solicitată:</td><td>'+fmtDate(d.dataIncetare)+'</td></tr>'
-      : '<tr><td>Preaviz:</td><td>'+d.preaviz+' zile lucrătoare</td></tr><tr><td>Ultima zi de preaviz:</td><td>'+fmtDate(d.ultimaZi)+'</td></tr>')+
+    '<tr><td>Data încetării contractului:</td><td>'+fmtDate(d.renunta?d.dataIncetare:d.ultimaZi)+'</td></tr>'+
     (d.telefon?'<tr><td>Telefon:</td><td>'+esc(d.telefon)+'</td></tr>':'')+
     '</table></div>'+
     '<div class="doc-signatures">'+
@@ -271,7 +266,8 @@ function submitForm(){
     dataIncetare:$('dincet').value, motiv:$('motiv').value.trim(), semnatura:$('semn').value.trim()
   };
   if(!d.nume||!d.functie||!d.dataDepunere||!d.semnatura){showErr('Completați toate câmpurile obligatorii (*).');return;}
-  if(isNaN(d.preaviz)||d.preaviz<0||d.preaviz>maxPreaviz()){showErr('Preavizul trebuie să fie între 0 și '+maxPreaviz()+' zile lucrătoare.');return;}
+  if(!d.renunta&&(isNaN(d.preaviz)||d.preaviz<1||d.preaviz>maxPreaviz())){showErr('Preavizul trebuie să fie între 1 și '+maxPreaviz()+' zile lucrătoare. Dacă nu faceți preaviz, bifați renunțarea la preaviz.');return;}
+  if(isNaN(d.preaviz)||d.preaviz<0)d.preaviz=0;
   if(d.renunta&&!d.dataIncetare){showErr('Completați data încetării pe care o solicitați.');return;}
   if(!checkIncet()){showErr('Data încetării nu poate fi înainte de data depunerii.');return;}
   if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){showErr('Adresa de email nu pare corectă.');return;}
